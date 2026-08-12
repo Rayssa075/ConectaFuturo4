@@ -1,0 +1,1127 @@
+/* ==========================================================================
+   ConectaFuturo — Design System
+   Paleta: violeta (Conecta) + verde (Futuro) + ciano (Patrocínio) + âmbar (destaque)
+   Assinatura visual: "rota pontilhada com marcador" — remete à conexão por
+   geolocalização entre voluntários e escolas.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Tipografia */
+    --font-display: 'Playfair Display', 'Inter', serif;
+    --font-body: 'Inter', 'Segoe UI', sans-serif;
+    --font-mono: 'Courier Prime', monospace;
+
+    /* Cores da marca */
+    --violet: #2A2F6B;
+    --violet-ink: #14173A;
+    --leaf: #3F5A3F;
+    --leaf-ink: #22331F;
+    --sky: #6B2E3A;
+    --sky-ink: #3A171D;
+    --sun: #E0472B;
+    --sun-ink: #7A2313;
+
+    /* Neutros */
+    --ink: #111111;
+    --ink-2: #1F1F1F;
+    --paper: #F3F1EC;
+    --card: #FFFFFF;
+    --line: #DDD9D0;
+    --muted: #55524C;
+
+    /* Sombras (baseadas em --ink) */
+    --shadow-sm: 0 0 0 1px var(--line);
+    --shadow-md: 0 0 0 1px var(--line);
+    --shadow-lg: 0 0 0 1px var(--ink);
+
+    /* Raios */
+    --r-sm: 2px;
+    --r-md: 3px;
+    --r-lg: 4px;
+    --r-pill: 2px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--card);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+}
+
+a { color: inherit; }
+
+img { display: block; max-width: 100%; }
+
+:focus-visible {
+    outline: 2.5px solid var(--violet);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+#cadastro-escola,
+#form-patrocinio-section {
+    scroll-margin-top: 96px;
+}
+
+.flex-1 { flex: 1; }
+.flex-2 { flex: 2; }
+.hidden { display: none !important; }
+
+/* --------------------------------------------------------------------------
+   Assinatura: "route mark" — linha pontilhada terminando em um ponto,
+   usada acima dos títulos de seção principais.
+   -------------------------------------------------------------------------- */
+.section-title-blue::before,
+.section-title-dark::before,
+.section-title-white::before,
+.titulo-secao-beneficios::before,
+.pilares-container h2::before,
+.modalidades-container h2::before,
+.passos-container h2::before,
+.depoimentos-container h2::before {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 8px;
+    margin-bottom: 16px;
+    background-image:
+        radial-gradient(circle 3.5px at calc(100% - 4px) 50%, var(--sun) 99%, transparent 100%),
+        repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 13px);
+    background-repeat: no-repeat;
+    opacity: 0.9;
+}
+
+.section-title-white::before { color: #ffffff; }
+.pilares-container h2::before,
+.modalidades-container h2::before { margin-left: auto; margin-right: auto; }
+
+/* ==========================================================================
+   1. NAVBAR
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-link {
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    line-height: 1.1;
+    display: inline-block;
+}
+
+.logo-conecta { color: var(--violet); }
+.logo-futuro { color: var(--leaf); }
+.green-text { color: var(--leaf); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-item {
+    position: relative;
+    text-decoration: none;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding-left: 14px;
+    transition: color 0.2s ease;
+}
+
+.nav-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) scale(0);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--sun);
+    transition: transform 0.2s ease;
+}
+
+.nav-item:hover, .nav-item.active {
+    color: var(--violet);
+}
+
+.nav-item:hover::before, .nav-item.active::before {
+    transform: translateY(-50%) scale(1);
+}
+
+/* ==========================================================================
+   2. BOTÕES (comuns a todas as páginas)
+   ========================================================================== */
+.cta-btn,
+.cta-btn-escola,
+.cta-btn-patrocinio,
+.btn-hero-voluntario,
+.submit-btn,
+.submit-btn-escola,
+.submit-btn-patrocinio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    border-radius: var(--r-pill);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.2s ease;
+}
+
+.cta-btn:hover,
+.cta-btn-escola:hover,
+.cta-btn-patrocinio:hover,
+.btn-hero-voluntario:hover,
+.submit-btn:hover,
+.submit-btn-escola:hover,
+.submit-btn-patrocinio:hover {
+    transform: translateY(-3px);
+}
+
+.cta-btn:active,
+.submit-btn:active {
+    transform: translateY(-1px);
+}
+
+.cta-btn {
+    padding: 15px 34px;
+    color: #ffffff;
+    box-shadow: var(--shadow-md);
+}
+
+.btn-verde { background-color: var(--leaf); }
+.btn-verde:hover { background-color: var(--leaf-ink); box-shadow: 0 14px 28px rgba(63, 90, 63, 0.35); }
+.btn-roxo { background-color: var(--violet); }
+.btn-roxo:hover { background-color: var(--violet-ink); box-shadow: 0 14px 28px rgba(42, 47, 107, 0.35); }
+.btn-ciano { background-color: var(--sky); }
+.btn-ciano:hover { background-color: var(--sky-ink); box-shadow: 0 14px 28px rgba(107, 46, 58, 0.35); }
+
+.cta-btn img, .cta-btn svg { width: 22px; height: 22px; }
+.btn-icon { transition: transform 0.3s ease; }
+
+/* ==========================================================================
+   3. HERO — HOME (index.html)
+   ========================================================================== */
+.home-hero-banner {
+    width: 100%;
+    min-height: 420px;
+    background-image: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=80');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-overlay {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    background:
+        radial-gradient(circle, rgba(255,255,255,0.16) 1.4px, transparent 1.4px),
+        linear-gradient(135deg, rgba(42, 47, 107, 0.90) 0%, rgba(20, 23, 58, 0.94) 100%);
+    background-size: 26px 26px, cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.hero-content { max-width: 900px; color: #ffffff; }
+
+.hero-content h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #DDD9D0;
+    font-weight: 400;
+    line-height: 1.6;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.hero-img-full { width: 100%; height: 400px; object-fit: cover; }
+
+/* Sobre Nós */
+.sobre-nos-section {
+    padding: 80px 8%;
+    background-color: var(--card);
+    text-align: center;
+}
+
+.section-title-blue {
+    color: var(--ink);
+    font-size: 2rem;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.sobre-nos-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.sobre-nos-texto {
+    flex: 1;
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.75;
+}
+
+.sobre-nos-texto strong { color: var(--ink); }
+
+.sobre-nos-imagem img,
+.img-logo-sobre {
+    max-width: 260px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* Destaque UNIFEI */
+.unifei-highlight-section {
+    background: linear-gradient(135deg, #E7E6F0 0%, #F3F1EC 100%);
+    padding: 45px 8%;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.unifei-container { max-width: 900px; margin: 0 auto; text-align: center; }
+
+.unifei-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    background-color: var(--violet);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: var(--r-pill);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.unifei-container h3 { color: var(--ink); font-size: 1.5rem; margin-bottom: 10px; }
+.unifei-container p { color: var(--muted); font-size: 1rem; margin-bottom: 16px; }
+
+.unifei-link {
+    color: var(--violet);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease;
+}
+.unifei-link:hover { border-color: var(--violet); }
+
+/* Missão, Visão e Valores */
+.mvv-section {
+    background-color: var(--ink);
+    padding: 80px 8%;
+    text-align: center;
+    position: relative;
+}
+
+.section-title-white { color: #ffffff; font-size: 2rem; font-weight: 700; display: inline-block; }
+
+.mvv-cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    max-width: 1100px;
+    margin: 40px auto 0;
+    flex-wrap: wrap;
+}
+
+.mvv-card {
+    background-color: var(--card);
+    border-radius: var(--r-lg);
+    padding: 28px 24px;
+    flex: 1;
+    min-width: 280px;
+    max-width: 330px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: var(--shadow-lg);
+    transition: transform 0.25s ease;
+}
+.mvv-card:hover { transform: translateY(-6px); }
+
+.card-badge {
+    width: 100%;
+    padding: 12px 0;
+    border-radius: var(--r-sm);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.badge-missao { background-color: var(--violet); }
+.badge-visao { background-color: var(--leaf); }
+.badge-valores { background-color: var(--ink-2); }
+
+.mvv-card p { color: var(--muted); font-weight: 500; font-size: 0.95rem; text-align: left; line-height: 1.65; }
+
+/* Pilares — Home */
+.pilares-section {
+    padding: 80px 8%;
+    background-color: var(--card);
+    text-align: center;
+}
+
+.section-title-dark { color: var(--ink); font-size: 2rem; font-weight: 700; display: inline-block; }
+
+.pilares-section .pilares-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 900px;
+    margin: 36px auto 0;
+}
+
+.pilares-section .pilar-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 26px 28px;
+    border-radius: var(--r-lg);
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pilares-section .pilar-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+.pilar-reforco { background-color: #E7E6F0; border: 1px solid #C7C4DA; }
+.pilar-orientacao { background-color: #E5EAE1; border: 1px solid #C7D2C0; }
+
+.pilares-section .pilar-icon { flex-shrink: 0; display: flex; }
+.pilar-icon img { width: 60px; height: 60px; object-fit: contain; }
+
+.pilar-reforco .pilar-texto p { color: var(--violet-ink); font-weight: 600; line-height: 1.6; }
+.pilar-orientacao .pilar-texto p { color: var(--leaf-ink); font-weight: 600; line-height: 1.6; }
+
+/* Público-Alvo e Ambiente Seguro */
+.publico-ambiente-section { padding: 70px 8%; background-color: var(--paper); text-align: center; }
+
+.publico-ambiente-container {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    max-width: 900px;
+    margin: 40px auto 0;
+    flex-wrap: wrap;
+}
+
+.pa-card {
+    flex: 1;
+    min-width: 280px;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pa-icon {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background-color: var(--card);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+.pa-icon svg { width: 44px; height: 44px; }
+
+.pa-texto-roxo { color: var(--violet-ink); font-weight: 600; line-height: 1.6; }
+.pa-texto-verde { color: var(--leaf-ink); font-weight: 600; line-height: 1.6; }
+
+/* Blocos de Chamada (CTA) — Home */
+.cta-block { padding: 70px 8%; text-align: center; }
+.cta-container { max-width: 800px; margin: 0 auto; }
+
+.block-voluntario { background-color: var(--ink); color: #ffffff; }
+.block-escola { background-color: var(--ink-2); color: #ffffff; }
+.block-patrocinador { background-color: var(--paper); color: var(--ink); }
+
+.cta-block h2 { font-size: 1.9rem; margin-bottom: 14px; font-weight: 700; }
+.cta-block p { font-size: 1.05rem; margin-bottom: 28px; opacity: 0.85; }
+.block-patrocinador p { color: var(--muted); opacity: 1; }
+
+/* ==========================================================================
+   4. RODAPÉ (comum a todas as páginas)
+   ========================================================================== */
+.main-footer { background-color: var(--ink); color: #B7B3A8; padding-top: 64px; }
+.footer-container { display: flex; justify-content: space-between; gap: 40px; max-width: 1100px; margin: 0 auto; padding: 0 8% 40px; flex-wrap: wrap; }
+.footer-col { flex: 1; min-width: 220px; }
+.footer-col .logo-link,
+.footer-col .logo-conecta,
+.footer-col .logo-futuro { font-family: var(--font-display); }
+.footer-col h4 { color: #ffffff; margin-bottom: 16px; font-family: var(--font-display); font-size: 1rem; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 9px; }
+.footer-col ul li a { color: #B7B3A8; text-decoration: none; transition: color 0.2s ease; }
+.footer-col ul li a:hover { color: var(--sun); }
+.footer-desc { font-size: 0.92rem; line-height: 1.6; margin-top: 14px; max-width: 320px; }
+.footer-bottom { background-color: #000000; text-align: center; padding: 22px 8%; font-size: 0.85rem; }
+
+@media (max-width: 768px) {
+    .navbar { flex-direction: column; gap: 14px; padding: 16px 6%; }
+    .nav-links { gap: 18px; flex-wrap: wrap; justify-content: center; }
+    .hero-content h1 { font-size: 1.9rem; }
+    .home-hero-banner, .hero-overlay { min-height: 320px; }
+    .hero-content p { font-size: 1rem; }
+    .sobre-nos-container { flex-direction: column; text-align: center; }
+    .pilares-section .pilar-card { flex-direction: column; text-align: center; }
+    .publico-ambiente-container { gap: 34px; }
+}
+
+/* ==========================================================================
+   5. FORMULÁRIOS — base compartilhada
+   ========================================================================== */
+.form-group { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+.form-row { display: flex; gap: 16px; }
+
+.form-group label { font-weight: 600; font-size: 0.88rem; }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: var(--r-sm);
+    font-size: 0.95rem;
+    font-family: var(--font-body);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.dynamic-group { transition: all 0.3s ease-in-out; }
+
+.dynamic-box {
+    background-color: #E5EAE1;
+    border: 1px dashed #9BB08F;
+    padding: 22px;
+    border-radius: var(--r-md);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.dynamic-box h4 { color: var(--leaf-ink); font-size: 1rem; }
+
+/* Voluntário — Formulário */
+.form-section { background-color: var(--paper); padding: 60px 8%; }
+
+.form-card {
+    background-color: var(--card);
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 44px;
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--line);
+}
+
+.form-card h2 { color: var(--ink); font-size: 1.85rem; font-weight: 700; margin-bottom: 6px; }
+.form-subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 32px; }
+.form-body { display: flex; flex-direction: column; gap: 20px; }
+
+.form-body .form-group input,
+.form-body .form-group select,
+.form-body .form-group textarea {
+    border: 1px solid var(--line);
+    background-color: var(--card);
+    color: var(--ink);
+}
+.form-body .form-group input:focus,
+.form-body .form-group select:focus,
+.form-body .form-group textarea:focus {
+    outline: none;
+    border-color: var(--leaf);
+    box-shadow: 0 0 0 3px rgba(63, 90, 63, 0.18);
+}
+.form-body .form-group label { color: var(--ink); }
+
+.submit-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 17px 32px;
+    background: linear-gradient(135deg, var(--leaf) 0%, var(--leaf-ink) 100%);
+    color: #ffffff;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    box-shadow: 0 12px 24px rgba(63, 90, 63, 0.32);
+}
+.submit-btn:hover { box-shadow: 0 16px 30px rgba(63, 90, 63, 0.4); }
+.submit-btn:hover .btn-icon { transform: translateX(4px) translateY(-2px); }
+
+@media (max-width: 600px) {
+    .form-row { flex-direction: column; gap: 15px; }
+    .form-card { padding: 26px; }
+}
+
+/* ==========================================================================
+   6. PÁGINA: VOLUNTÁRIO (voluntario.html)
+   ========================================================================== */
+.voluntario-hero {
+    background:
+        radial-gradient(circle, rgba(255,255,255,0.14) 1.4px, transparent 1.4px),
+        linear-gradient(135deg, var(--leaf-ink) 0%, #16220F 100%);
+    background-size: 26px 26px, cover;
+    color: #ffffff;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.voluntario-hero-container { max-width: 820px; margin: 0 auto; }
+
+.hero-tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #C9D6C0;
+    padding: 6px 16px;
+    border-radius: var(--r-pill);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 22px;
+}
+
+.voluntario-hero h1 {
+    font-size: 1.75rem;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.45;
+    margin-bottom: 16px;
+    color: #F6F4EF;
+}
+
+.voluntario-hero p { font-size: 1.05rem; color: #B9B6C4; }
+
+/* Passos */
+.passos-voluntario-section { padding: 90px 20px; background-color: var(--card); }
+.passos-container { max-width: 1100px; margin: 0 auto; text-align: center; }
+.passos-container h2 { font-size: 2rem; color: var(--ink); font-weight: 700; margin-bottom: 12px; display: inline-block; }
+
+.passos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    margin-top: 36px;
+}
+
+.passo-card {
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 34px 26px;
+    position: relative;
+    text-align: left;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.passo-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+.passo-numero {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--line);
+}
+
+.passo-icon {
+    width: 52px;
+    height: 52px;
+    background-color: #E5EAE1;
+    color: var(--leaf-ink);
+    border-radius: var(--r-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.passo-card h3 { font-size: 1.15rem; color: var(--ink); font-weight: 700; margin-bottom: 10px; }
+.passo-card p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
+
+/* Depoimentos */
+.depoimentos-section { padding: 80px 20px; background-color: var(--paper); }
+.depoimentos-container { max-width: 1000px; margin: 0 auto; }
+.depoimentos-container h2 { font-size: 2rem; color: var(--ink); font-weight: 700; text-align: center; margin-bottom: 12px; display: inline-block; width: 100%; }
+.depoimentos-container h2::before { margin-left: auto; margin-right: auto; }
+
+.depoimentos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    margin-top: 34px;
+}
+
+.depoimento-card {
+    background-color: var(--card);
+    border-radius: var(--r-lg);
+    padding: 30px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--line);
+}
+
+.depoimento-header { display: flex; align-items: center; gap: 15px; margin-bottom: 18px; }
+
+.avatar-voluntario {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--leaf);
+}
+
+.depoimento-header h4 { font-size: 1.05rem; color: var(--ink); font-weight: 700; }
+.depoimento-header span { font-size: 0.85rem; color: var(--muted); }
+
+.depoimento-card p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; font-style: italic; }
+
+/* ==========================================================================
+   7. PÁGINA: ESCOLA (escola.html)
+   ========================================================================== */
+.escola-hero {
+    position: relative;
+    background: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+}
+
+.escola-hero-overlay {
+    width: 100%;
+    height: 100%;
+    background: rgba(243, 241, 236, 0.9);
+    padding: 60px 20px;
+    display: flex;
+    align-items: center;
+}
+
+.escola-hero-container { max-width: 900px; margin: 0 auto; text-align: left; }
+
+.escola-hero-container h1 {
+    font-size: 2.3rem;
+    color: var(--violet-ink);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.escola-hero-container p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 30px;
+    max-width: 650px;
+    line-height: 1.6;
+}
+
+.cta-btn-escola {
+    background-color: var(--ink);
+    color: #ffffff;
+    padding: 15px 32px;
+    border-radius: var(--r-sm);
+    box-shadow: var(--shadow-md);
+}
+.cta-btn-escola:hover { background-color: var(--violet-ink); }
+
+/* Como Funciona a Parceria */
+.parceria-section {
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-ink) 100%);
+    color: #ffffff;
+    padding: 90px 20px;
+}
+
+.parceria-container { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; gap: 55px; flex-wrap: wrap; }
+.parceria-imagem { flex: 1; min-width: 300px; }
+
+.img-parceria-main {
+    width: 100%;
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
+}
+.img-parceria-main:hover { transform: rotate(0deg) scale(1.02); }
+
+.parceria-conteudo { flex: 1; min-width: 300px; }
+.parceria-conteudo h2 { font-size: 2.1rem; color: var(--sun); margin-bottom: 20px; font-weight: 700; }
+.parceria-conteudo p { font-size: 1.08rem; line-height: 1.7; color: #E4E2EE; }
+
+/* O que as Escolas Ganham */
+.beneficios-section { background-color: var(--card); padding: 90px 20px; }
+.beneficios-container { max-width: 1100px; margin: 0 auto; }
+
+.titulo-secao-beneficios {
+    font-size: 2.1rem;
+    color: var(--violet-ink);
+    text-align: left;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.cards-beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px;
+    margin: 36px 0 50px;
+}
+
+.card-beneficio {
+    background-color: var(--paper);
+    border-radius: var(--r-md);
+    padding: 32px 22px;
+    text-align: center;
+    border: 1px solid var(--line);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-beneficio:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+.card-icon {
+    width: 58px;
+    height: 58px;
+    background-color: #E7E6F0;
+    color: var(--violet);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.card-beneficio h3 { font-size: 1.12rem; color: var(--ink); margin-bottom: 12px; font-weight: 700; }
+.card-beneficio p { font-size: 0.95rem; color: var(--muted); line-height: 1.55; }
+
+.banner-inspiracional {
+    background: linear-gradient(135deg, var(--violet) 0%, var(--violet-ink) 100%);
+    color: #ffffff;
+    padding: 34px 42px;
+    border-radius: var(--r-lg);
+    text-align: center;
+    font-size: 1.08rem;
+    line-height: 1.6;
+    max-width: 850px;
+    margin: 0 auto;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Formulário Escola */
+.form-section-escola {
+    background: linear-gradient(160deg, var(--violet) 0%, var(--violet-ink) 100%);
+    padding: 90px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.form-card-escola { width: 100%; max-width: 750px; color: #ffffff; }
+.form-card-escola h2 { font-size: 2.2rem; color: var(--sun); text-align: center; margin-bottom: 10px; font-weight: 700; }
+.form-subtitle-escola { text-align: center; color: #E4E2EE; margin-bottom: 36px; font-size: 1.02rem; }
+
+.form-body-escola .form-group label { color: #ffffff; font-weight: 600; margin-bottom: 8px; display: block; }
+
+.form-body-escola input,
+.form-body-escola select,
+.form-body-escola textarea {
+    background-color: rgba(255, 255, 255, 0.94);
+    border: 1px solid transparent;
+    color: var(--ink);
+    outline: none;
+}
+
+.form-body-escola input:focus,
+.form-body-escola select:focus,
+.form-body-escola textarea:focus {
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(224, 71, 43, 0.45);
+}
+
+.submit-btn-escola {
+    width: 100%;
+    max-width: 320px;
+    margin: 30px auto 0;
+    padding: 16px 24px;
+    background-color: var(--sun);
+    color: var(--sun-ink);
+    box-shadow: 0 12px 24px rgba(224, 71, 43, 0.35);
+}
+.submit-btn-escola:hover { background-color: #EB6A50; }
+
+@media (max-width: 768px) {
+    .escola-hero-container h1 { font-size: 1.75rem; }
+    .parceria-container { flex-direction: column; gap: 32px; }
+    .banner-inspiracional { padding: 22px; }
+}
+
+/* ==========================================================================
+   8. PÁGINA: PATROCÍNIO (patrocinio.html)
+   ========================================================================== */
+.patrocinio-hero {
+    background:
+        radial-gradient(circle, rgba(255,255,255,0.14) 1.4px, transparent 1.4px),
+        linear-gradient(135deg, var(--sky-ink) 0%, #200B0E 100%);
+    background-size: 26px 26px, cover;
+    color: #ffffff;
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.patrocinio-hero-container { max-width: 850px; margin: 0 auto; }
+
+.hero-tag-patrocinio {
+    display: inline-block;
+    font-family: var(--font-mono);
+    background-color: rgba(107, 46, 58, 0.22);
+    color: #D9C3C7;
+    padding: 6px 16px;
+    border-radius: var(--r-pill);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 22px;
+}
+
+.patrocinio-hero-container h1 { font-size: 2.3rem; font-weight: 700; line-height: 1.25; margin-bottom: 18px; }
+.patrocinio-hero-container p { font-size: 1.12rem; color: #C9B6BA; line-height: 1.65; margin-bottom: 32px; }
+
+.cta-btn-patrocinio {
+    background-color: var(--sky);
+    color: #2A1013;
+    padding: 16px 36px;
+    box-shadow: 0 12px 24px rgba(107, 46, 58, 0.35);
+}
+.cta-btn-patrocinio:hover { background-color: #8B4550; }
+
+/* Pilares ESG */
+.pilares-patrocinio-section { background-color: var(--card); padding: 90px 20px; }
+.pilares-patrocinio-section .pilares-container { max-width: 1100px; margin: 0 auto; text-align: center; }
+.pilares-patrocinio-section .pilares-container h2 { font-size: 2.1rem; color: var(--sky-ink); font-weight: 700; display: inline-block; }
+.pilares-subtitulo { font-size: 1.05rem; color: var(--muted); margin: 14px 0 46px; }
+
+.pilares-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+}
+
+.pilares-patrocinio-section .pilar-card {
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 34px 26px;
+    text-align: left;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.pilares-patrocinio-section .pilar-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+.pilares-patrocinio-section .pilar-icon {
+    width: 54px;
+    height: 54px;
+    background-color: #E6DEE0;
+    color: var(--sky-ink);
+    border-radius: var(--r-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.pilares-patrocinio-section .pilar-card h3 { font-size: 1.2rem; color: var(--ink); font-weight: 700; margin-bottom: 10px; }
+.pilares-patrocinio-section .pilar-card p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
+
+/* Modalidades de Apoio */
+.modalidades-section { background-color: var(--paper); padding: 85px 20px; }
+.modalidades-container { max-width: 1100px; margin: 0 auto; }
+.modalidades-container h2 { font-size: 2rem; color: var(--ink); font-weight: 700; text-align: center; margin-bottom: 12px; display: inline-block; width: 100%; }
+
+.modalidades-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 26px;
+    margin-top: 34px;
+}
+
+.modalidade-box {
+    background-color: var(--card);
+    border-radius: var(--r-lg);
+    padding: 32px;
+    border-top: 4px solid var(--sky);
+    box-shadow: var(--shadow-sm);
+}
+
+.badge-modalidade {
+    display: inline-block;
+    font-family: var(--font-mono);
+    background-color: #E6DEE0;
+    color: var(--sky-ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: var(--r-pill);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.modalidade-box h3 { font-size: 1.18rem; color: var(--ink); font-weight: 700; margin-bottom: 10px; }
+.modalidade-box p { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
+
+/* Formulário Patrocínio */
+.form-section-patrocinio {
+    background: linear-gradient(160deg, var(--sky-ink) 0%, #200B0E 100%);
+    padding: 90px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.form-card-patrocinio { width: 100%; max-width: 750px; color: #ffffff; }
+.form-card-patrocinio h2 { font-size: 2.2rem; color: var(--sky); text-align: center; margin-bottom: 10px; font-weight: 700; }
+.form-subtitle-patrocinio { text-align: center; color: #C9B6BA; margin-bottom: 36px; font-size: 1.02rem; }
+
+.form-body-patrocinio .form-group label { color: #ffffff; font-weight: 600; margin-bottom: 8px; display: block; }
+
+.form-body-patrocinio input,
+.form-body-patrocinio select,
+.form-body-patrocinio textarea {
+    background-color: rgba(255, 255, 255, 0.94);
+    border: 1px solid transparent;
+    color: var(--ink);
+    outline: none;
+}
+
+.form-body-patrocinio input:focus,
+.form-body-patrocinio select:focus,
+.form-body-patrocinio textarea:focus {
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(107, 46, 58, 0.4);
+}
+
+.submit-btn-patrocinio {
+    width: 100%;
+    max-width: 350px;
+    margin: 30px auto 0;
+    padding: 16px 24px;
+    background-color: var(--sky);
+    color: #2A1013;
+    box-shadow: 0 12px 24px rgba(107, 46, 58, 0.35);
+}
+.submit-btn-patrocinio:hover { background-color: #8B4550; }
+
+/* ==========================================================================
+   9. ACESSIBILIDADE — respeita preferência de menos animação
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}
+
+/* ==========================================================================
+   10. AJUSTES "EDITORIAL" — traço sólido, divisórias finas, respiro maior
+   ========================================================================== */
+body { letter-spacing: 0.01em; }
+
+.navbar {
+    position: static;
+    backdrop-filter: none;
+    background-color: var(--card);
+    border-bottom: 2px solid var(--ink);
+    padding: 22px 8%;
+}
+.logo-link { font-size: 1.3rem; }
+.nav-item::before { display: none; }
+.nav-item { padding-left: 0; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; transition: text-decoration-color 0.2s ease; }
+.nav-item:hover, .nav-item.active { text-decoration-color: currentColor; }
+
+/* Traço editorial sólido no lugar da rota pontilhada */
+.section-title-blue::before,
+.section-title-dark::before,
+.section-title-white::before,
+.titulo-secao-beneficios::before,
+.pilares-container h2::before,
+.modalidades-container h2::before,
+.passos-container h2::before,
+.depoimentos-container h2::before {
+    background-image: none;
+    background-color: var(--sun);
+    width: 46px;
+    height: 4px;
+    opacity: 1;
+}
+
+/* Linhas finas dividindo as seções, como páginas de um relatório impresso */
+.sobre-nos-section, .mvv-section, .pilares-section, .publico-ambiente-section,
+.unifei-highlight-section, .cta-block, .parceria-section, .beneficios-section,
+.form-section, .form-section-escola, .form-section-patrocinio,
+.passos-voluntario-section, .depoimentos-section, .pilares-patrocinio-section,
+.modalidades-section {
+    border-top: 1px solid var(--line);
+}
+
+/* Mais respiro vertical */
+.sobre-nos-section, .pilares-section, .mvv-section, .publico-ambiente-section,
+.beneficios-section, .passos-voluntario-section, .depoimentos-section,
+.pilares-patrocinio-section, .modalidades-section { padding-top: 100px; padding-bottom: 100px; }
+
+/* Largura de leitura mais estreita para parágrafos longos */
+.sobre-nos-texto { max-width: 560px; }
+.hero-content p { max-width: 620px; }
+.cta-block p { max-width: 620px; margin-left: auto; margin-right: auto; }
+
+/* Botões retangulares, sem sombra colorida */
+.cta-btn, .cta-btn-escola, .cta-btn-patrocinio, .submit-btn,
+.submit-btn-escola, .submit-btn-patrocinio {
+    box-shadow: none;
+    letter-spacing: 0.02em;
+}
